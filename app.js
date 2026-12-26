@@ -583,10 +583,12 @@ function createCodeRunner(lesson) {
         "builtins.input = __python_quest_input\n"
       );
       let finalValue = null;
+      let runError = null;
       try {
         finalValue = await pyodide.runPythonAsync(code);
         status.textContent = "実行完了";
       } catch (pythonError) {
+        runError = pythonError;
         status.textContent = "エラーが発生しました";
         output.classList.add("error");
       }
@@ -595,11 +597,13 @@ function createCodeRunner(lesson) {
         output.textContent = resultText;
       } else if (finalValue !== null && finalValue !== undefined && typeof finalValue !== "object") {
         output.textContent = String(finalValue);
-      } else {
+      } else if (!runError) {
         output.textContent = "実行完了！ print() を使うと結果を表示できるよ。";
+      } else {
+        output.textContent = "プログラムでエラーが発生したよ。下の内容を確認してね。";
       }
-      if (typeof pythonError !== "undefined") {
-        output.textContent += "\n\n" + String(pythonError);
+      if (runError) {
+        output.textContent += (output.textContent ? "\n\n" : "") + String(runError);
       }
     } catch (error) {
       output.textContent = "Python環境を読み込めなかったよ。\nインターネット接続を確認して、もう一度試してね。\n\n" + String(error);

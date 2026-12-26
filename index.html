@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="はじめてでも大丈夫。ブラウザでPythonを書いて動かしながら学べる無料のPython講座。">
+  <title>Python Quest | はじめてのPython講座</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" id="brandHome" aria-label="Python Quest ホーム">
+        <span class="brand-mark">Py</span>
+        <span><strong>Python Quest</strong><small>LEARN BY DOING</small></span>
+      </a>
+
+      <div class="sidebar-label">YOUR CLASS</div>
+      <section class="course-card">
+        <div class="course-card-icon">🐍</div>
+        <div>
+          <strong>Python はじめの一歩</strong>
+          <span>初心者コース · 全12レッスン</span>
+        </div>
+      </section>
+
+      <div class="sidebar-label">学習メニュー</div>
+      <nav class="side-nav" aria-label="メインメニュー">
+        <button class="nav-link active" id="homeNav" type="button"><span>⌂</span> 講座トップ</button>
+        <button class="nav-link" id="allLessonsNav" type="button"><span>▤</span> レッスン一覧</button>
+      </nav>
+
+      <div class="sidebar-label lesson-list-label">LESSONS <span id="sideCount">0/12</span></div>
+      <nav class="lesson-nav" id="lessonNav" aria-label="レッスン一覧"></nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-progress-heading"><span>学習の進み具合</span><strong id="sidePercent">0%</strong></div>
+        <div class="progress-track"><span id="sideProgress"></span></div>
+        <p>少しずつでOK。自分のペースで進めよう！</p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" type="button" aria-label="メニューを開く">☰</button>
+        <div class="breadcrumb"><span>Python はじめの一歩</span><i>/</i><strong id="breadcrumbCurrent">講座トップ</strong></div>
+        <div class="topbar-right">
+          <span class="topbar-dot"></span>
+          <span>ブラウザで学習中</span>
+        </div>
+      </header>
+
+      <div class="page-content" id="pageContent">
+        <section class="welcome-strip">
+          <div>
+            <p class="eyebrow">WELCOME TO PYTHON QUEST</p>
+            <h1>Pythonを、読むだけで<br class="mobile-break">終わらせない。</h1>
+            <p class="welcome-copy">コードを書いて、実行して、試してみよう。<br>このページだけでPythonの基本を練習できるよ。</p>
+            <button class="primary-button" id="startLearning" type="button">学習をはじめる <span>→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="python-tile">Py<span>✦</span></div>
+            <div class="floating-code code-one">print("Hello!")</div>
+            <div class="floating-code code-two">for i in range(3):</div>
+            <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="学習状況">
+          <article class="stat-card"><span class="stat-icon icon-purple">▤</span><div><span>全レッスン</span><strong>12 <small>LESSONS</small></strong></div></article>
+          <article class="stat-card"><span class="stat-icon icon-green">✓</span><div><span>完了したレッスン</span><strong id="completedStat">0 <small>/ 12</small></strong></div></article>
+          <article class="stat-card"><span class="stat-icon icon-orange">⚡</span><div><span>学習の進み具合</span><strong id="progressStat">0<small>%</small></strong></div></article>
+        </section>
+
+        <section class="section-heading">
+          <div><p class="eyebrow">YOUR LEARNING PATH</p><h2>学習ロードマップ</h2><p>上から順番に進めると、自然にステップアップできるよ。</p></div>
+          <button class="text-button" id="seeAllLessons" type="button">すべて見る <span>→</span></button>
+        </section>
+        <section class="lesson-grid" id="homeLessonGrid" aria-label="レッスンカード"></section>
+
+        <section class="bottom-note">
+          <span class="note-icon">💡</span>
+          <div><strong>この講座の使い方</strong><p>解説を読んだら、コード欄の「実行する」を押してみよう。最後のミニ問題に正解したら、レッスン完了！進捗はこのブラウザに保存されるよ。</p></div>
+        </section>
+        <footer class="site-footer"><span>PYTHON QUEST</span><span>小さな一歩が、大きなプログラムになる。</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
